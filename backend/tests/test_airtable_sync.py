@@ -12,7 +12,7 @@ import pytest
 import requests
 
 BASE_URL = (os.environ.get("EXPO_PUBLIC_BACKEND_URL") or os.environ.get("EXPO_BACKEND_URL")).rstrip("/")
-ADMIN_TOKEN = "declic-admin-2026"
+ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", "")  # never hardcode: set ADMIN_TOKEN in your env
 EXPECTED_BASE_ID = "app0soKINsLh37gUg"
 EXPECTED_TABLE_ID = "tblgbeNjwNwITYUGv"
 

@@ -1,14 +1,14 @@
 """Admin auth + cards CRUD backend tests for Déclic.
 
 Verifies the ADMIN_TOKEN guard on /api/admin/* and /api/cards write endpoints
-after the ADMIN_TOKEN env fix (declic-admin-2026).
+after the ADMIN_TOKEN env fix. Requires ADMIN_TOKEN in the environment.
 """
 import os
 import pytest
 import requests
 
 BASE_URL = os.environ.get("EXPO_PUBLIC_BACKEND_URL", "").rstrip("/") or "http://localhost:8001"
-ADMIN_TOKEN = "declic-admin-2026"
+ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", "")  # never hardcode: set ADMIN_TOKEN in your env
 BAD_TOKEN = "not-the-right-token"
 
 

@@ -23,7 +23,7 @@ BASE_URL = os.environ.get(
     "https://dev-emergent-lab.preview.emergentagent.com",
 ).rstrip("/")
 API = f"{BASE_URL}/api"
-ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", "declic-admin-2026")
+ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", "")  # never hardcode: set ADMIN_TOKEN in your env
 ADMIN_HEADERS = {"Content-Type": "application/json", "X-Admin-Token": ADMIN_TOKEN}
 
 

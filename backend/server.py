@@ -3,6 +3,8 @@ from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
+import hashlib
+import hmac
 import io
 import csv
 import asyncio
@@ -26,6 +28,29 @@ client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
 ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN")
+
+# SHA-256 of admin tokens that were published in this public repo's history.
+# They must never unlock the back-office again, even if still set in an env.
+_LEAKED_ADMIN_TOKEN_SHA256 = {
+    "aba2e3c8bf479998a2d0a72e560bccc90ec6502efad5481f0984e6d94488cf26",
+    "0aa13474a7e1a79c25e88fd1325c29b3588e6b8e556b403ee45a0479f6b9d246",
+}
+_MIN_ADMIN_TOKEN_LENGTH = 32
+
+
+def _admin_token_is_safe(token: Optional[str]) -> bool:
+    if not token or len(token) < _MIN_ADMIN_TOKEN_LENGTH:
+        return False
+    return hashlib.sha256(token.encode()).hexdigest() not in _LEAKED_ADMIN_TOKEN_SHA256
+
+
+if ADMIN_TOKEN and not _admin_token_is_safe(ADMIN_TOKEN):
+    logging.getLogger(__name__).error(
+        "ADMIN_TOKEN is leaked or shorter than %d chars: back-office locked. "
+        "Generate a new one, e.g. `python -c \"import secrets; print(secrets.token_urlsafe(32))\"`.",
+        _MIN_ADMIN_TOKEN_LENGTH,
+    )
+    ADMIN_TOKEN = None
 
 # Airtable = single source of truth for the question catalog.
 AIRTABLE_TOKEN = os.environ.get("AIRTABLE_TOKEN", "")
@@ -140,7 +165,7 @@ async def require_admin(x_admin_token: Optional[str] = Header(None)):
     if not ADMIN_TOKEN:
         # Fail closed: no token configured means the back-office is locked.
         raise HTTPException(status_code=503, detail="Espace créateur non configuré")
-    if not x_admin_token or x_admin_token != ADMIN_TOKEN:
+    if not x_admin_token or not hmac.compare_digest(x_admin_token.encode(), ADMIN_TOKEN.encode()):
         raise HTTPException(status_code=401, detail="Jeton créateur invalide")
     return True
 

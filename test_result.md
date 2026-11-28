@@ -122,10 +122,10 @@ backend:
     status_history:
         - working: "NA"
           agent: "main"
-          comment: "Added require_admin dependency. POST/PUT/DELETE /cards, /cards/bulk, /import/csv, /admin/* now require header X-Admin-Token == ADMIN_TOKEN (env, default declic-createur-2025). Public reads (catalog, cards GET, packs, events, health) stay open. Verified via curl: 401 without token, 200 with."
+          comment: "Added require_admin dependency. POST/PUT/DELETE /cards, /cards/bulk, /import/csv, /admin/* now require header X-Admin-Token == ADMIN_TOKEN (env, default <ADMIN_TOKEN>). Public reads (catalog, cards GET, packs, events, health) stay open. Verified via curl: 401 without token, 200 with."
         - working: true
           agent: "testing"
-          comment: "✅ VERIFIED: All write endpoints (POST/PUT/DELETE /cards, /cards/bulk, /import/csv, /admin/verify, /admin/cards, /admin/summary) correctly return 401 without token and 401 with wrong token. All succeed (200) with correct token 'declic-createur-2025'. Auth guard working perfectly."
+          comment: "✅ VERIFIED: All write endpoints (POST/PUT/DELETE /cards, /cards/bulk, /import/csv, /admin/verify, /admin/cards, /admin/summary) correctly return 401 without token and 401 with wrong token. All succeed (200) with correct token '<ADMIN_TOKEN>'. Auth guard working perfectly."
   - task: "POST /api/admin/verify + GET /api/admin/cards + GET /api/admin/summary"
     implemented: true
     working: true
@@ -200,7 +200,7 @@ frontend:
     status_history:
         - working: "NA"
           agent: "main"
-          comment: "New /admin screen reachable from Settings > Espace créateur (testID settings-admin). Token gate stores token locally. Add-question form (mode chips, texte, intensité, gage/alternative, packs, premium/age18) POSTs /api/cards; CSV tab imports via /api/import/csv. Admin token: declic-createur-2025. After add/import it refreshes the catalog + summary."
+          comment: "New /admin screen reachable from Settings > Espace créateur (testID settings-admin). Token gate stores token locally. Add-question form (mode chips, texte, intensité, gage/alternative, packs, premium/age18) POSTs /api/cards; CSV tab imports via /api/import/csv. Admin token: <ADMIN_TOKEN>. After add/import it refreshes the catalog + summary."
         - working: true
           agent: "testing"
           comment: "✅ PASS. Wrong token rejected with error; correct token unlocks dashboard (summary ~149). Added 1 question via form (success flash + total increments) and imported CSV sample. Test cards cleaned up afterwards (catalog back to 149)."
@@ -209,7 +209,7 @@ frontend:
           comment: "Cannot test due to TEST 1 failure blocking navigation. The app gets stuck on edit mode screen with duplicate elements, preventing access to Hub → Settings → Admin flow. Visual inspection of screenshots confirms dark editorial design is rendering correctly."
         - working: true
           agent: "testing"
-          comment: "✅ FULLY FUNCTIONAL: (1) Token gate: Wrong token 'wrong-token' correctly rejected with error message 'Jeton invalide. Réessaie.' (2) Correct token 'declic-createur-2025' accepted and admin dashboard loaded. (3) Summary card displays correctly showing 149 total cards, breakdown by manual/premium. (4) Add question: Successfully added question 'QATEST delete me one' in mode 'Je n'ai jamais', form cleared after success, flash message 'Question ajoutée ✓' displayed. (5) CSV import: Sample CSV inserted and imported successfully, flash message showed '3 ajoutées' (3 cards imported). Total 4 test cards created (1 via form + 3 via CSV). All admin features working as expected."
+          comment: "✅ FULLY FUNCTIONAL: (1) Token gate: Wrong token 'wrong-token' correctly rejected with error message 'Jeton invalide. Réessaie.' (2) Correct token '<ADMIN_TOKEN>' accepted and admin dashboard loaded. (3) Summary card displays correctly showing 149 total cards, breakdown by manual/premium. (4) Add question: Successfully added question 'QATEST delete me one' in mode 'Je n'ai jamais', form cleared after success, flash message 'Question ajoutée ✓' displayed. (5) CSV import: Sample CSV inserted and imported successfully, flash message showed '3 ajoutées' (3 cards imported). Total 4 test cards created (1 via form + 3 via CSV). All admin features working as expected."
   - task: "Art direction refonte (Dark Editorial) + functional light/dark theme"
     implemented: true
     working: true
@@ -267,7 +267,7 @@ agent_communication:
     - agent: "main"
       message: >
         Please test the new Déclic backend content-management endpoints. Admin token is in
-        backend/.env as ADMIN_TOKEN (declic-createur-2025); send it as header 'X-Admin-Token'.
+        backend/.env as ADMIN_TOKEN (<ADMIN_TOKEN>); send it as header 'X-Admin-Token'.
         Base URL: use the internal http://localhost:8001 or the configured EXPO_PUBLIC_BACKEND_URL.
         Verify: (a) all write endpoints return 401 without/with wrong token and 200 with correct token;
         (b) POST /api/cards creates a card with source=manual; PUT and DELETE work; 404 on missing id;
@@ -345,7 +345,7 @@ agent_communication:
         
         TEST 2 — Creator Back-office /admin (HIGH PRIORITY): ✅ PASS
         • Token gate: Wrong token "wrong-token" correctly rejected with error "Jeton invalide. Réessaie."
-        • Correct token "declic-createur-2025" accepted, admin dashboard loaded
+        • Correct token "<ADMIN_TOKEN>" accepted, admin dashboard loaded
         • Summary card displays: 149 total cards, breakdown by manual/premium
         • Add question: Successfully added "QATEST delete me one" in "Je n'ai jamais" mode
         • Success flash: "Question ajoutée ✓" displayed, form cleared

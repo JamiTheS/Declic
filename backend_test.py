@@ -4,12 +4,13 @@ Comprehensive backend API test for Déclic content-management endpoints.
 Tests auth guards, CRUD, CSV import, bulk operations, and public reads.
 """
 
+import os
 import requests
 import json
 import sys
 
 BASE_URL = "http://localhost:8001/api"
-ADMIN_TOKEN = "declic-createur-2025"
+ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", "")  # never hardcode: set ADMIN_TOKEN in your env
 WRONG_TOKEN = "wrong-token-123"
 
 # Track created card IDs for cleanup

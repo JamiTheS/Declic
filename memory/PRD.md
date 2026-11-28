@@ -127,7 +127,7 @@ d'autres, toujours avec alternative non-alcoolisée (Loi Évin / App Store 1.4.3
 
 
 ## Session 6 (15 août 2026) — Réimport + câblage de La Bombe 💣
-- **Réimport** de l'archive (Declic-main.zip) dans Emergent : sources frontend/backend copiées, `.env` protégés préservés, deps réinstallées (yarn + pip). Airtable reconnecté (base app0soKINsLh37gUg / table tblgbeNjwNwITYUGv) → **357 questions** synchronisées au démarrage. ADMIN_TOKEN=`declic-admin-2026`.
+- **Réimport** de l'archive (Declic-main.zip) dans Emergent : sources frontend/backend copiées, `.env` protégés préservés, deps réinstallées (yarn + pip). Airtable reconnecté (base app0soKINsLh37gUg / table tblgbeNjwNwITYUGv) → **357 questions** synchronisées au démarrage. ADMIN_TOKEN=`<ADMIN_TOKEN>`.
 - **La Bombe câblée** (`app/game.tsx`, seul fichier produit modifié) :
   - `soundEnabled` ajouté à la déstructuration de `useApp()`.
   - `deck` useMemo : branche `mode === "bombe"` → cartes bombe du catalogue si présentes, sinon `buildDefaultBombeDeck()` (14 catégories de secours).
